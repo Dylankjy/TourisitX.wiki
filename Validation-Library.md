@@ -136,18 +136,18 @@ const v = new Validator(req.fields)
 
 // To check the "Title" field. Ensure that it is not an empty string, and that it has minimum 5 characters
 var titleResult = v.Initialize({ name: 'My_Title', errorMessage: 'Title must be min 5 characters long'})
-				.exists().isLength({ min: 5 })
+			.exists().isLength({ min: 5 })
         		.getResult()
 
 
 // To check the "Age" field. Ensure that it contains a value and has a minimum value of 17 and maximum value of 60
 var ageResult = v.Initialize({ name: 'My_Age', errorMessage: 'Age cannot be less than 17'})
-				.exists().isValue({ min: 17, max: 60 })
+			.exists().isValue({ min: 17, max: 60 })
         		.getResult()
 
 // To check the "Description" field. Ensure that it contains a value and has minimum 10 characters and maximum 50 characters
 var descResult = v.Initialize({ name: 'My_Description', errorMessage: 'Description cannot exceed 50 characters!'})
-				.exists().isLength({ min: 10, max: 50 })
+			.exists().isLength({ min: 10, max: 50 })
         		.getResult()
 
 // Combine the results into a single array. Remove all NULL values (Remember that if validation is successful, we return a NULL value. By removing all NULL values, we ensure that only fields with errors have a returned JSON response)
