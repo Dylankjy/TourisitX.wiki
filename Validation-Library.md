@@ -19,7 +19,10 @@ Formidable-validator is a Class Validator for the Formidable form module
 >
 > ***exists().isLength({min: 3}).getResult()***
 
-
+```
+// Initialize the Validator by passing the req.fields object
+const v = new Validator(req.fields)
+```
 
 - `Initialize(options)`: Initialize the Validator Field for a specific field
 
