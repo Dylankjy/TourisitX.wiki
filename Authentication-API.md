@@ -29,6 +29,7 @@ Just don't touch them or use them. If you know what you're doing, you would not 
 const genkan = require('<relative path>/app/genkan/genkan')
 
 router.get('/test', async (req, res) => {
+     var sid = req.signedCookies.sid
      var user = await genkan.getUserBySessionAsync(sid)
      // Get back the user object
 }
