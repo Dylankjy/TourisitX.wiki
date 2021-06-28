@@ -17,7 +17,7 @@ const genkan = require('<relative path>/app/genkan/genkan')
 - `.getUserBySession(sid, ())` - Retrieve sanitised user object from database using Session ID. Returns object.
 - `.getUserBySessionDangerous(sid, ())` - Retrieve raw user object from database using Session ID. Returns object. **Refrain from using this unless you really need to access sensitive information such as the password hash**.
 - `.isLoggedin(sid, ())` - Check whether the user is logged in with a valid session. Returns boolean.
-- `.setPassword(sid, newPassword, ()) - Update a user's password by using their session ID. Returns boolean.
+- `.setPassword(sid, newPassword, ())` - Update a user's password by using their session ID. Returns boolean.
 
 # Low-level Functions
 Just don't touch them or use them. If you know what you're doing, you would not be looking at this. You would be looking at the source files for Genkan already.
