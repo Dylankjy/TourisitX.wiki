@@ -20,4 +20,4 @@ const genkan = require('<relative path>/app/genkan/genkan')
 - `.setPassword(sid, newPassword, ()) - Update a user's password by using their session ID. Returns boolean.
 
 # Low-level Functions
-Just don't touch them or use them. If you know what you're doing, you would not be looking at this. You would been looking at the source files for Genkan already.
+Just don't touch them or use them. If you know what you're doing, you would not be looking at this. You would be looking at the source files for Genkan already.
