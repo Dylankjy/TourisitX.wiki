@@ -31,6 +31,6 @@ const genkan = require('<relative path>/app/genkan/genkan')
 router.get('/test', async (req, res) => {
      var sid = req.signedCookies.sid
      var user = await genkan.getUserBySessionAsync(sid)
-     // Get back the user object
+     // User will be a JSON object, can do things with it...
 }
 ```
