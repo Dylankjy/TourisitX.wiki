@@ -34,3 +34,45 @@ router.get('/test', async (req, res) => {
      // User will be a JSON object, can do things with it...
 }
 ```
+
+# Middleware
+You can use the follow middleware to aid in authentication and protecting certain pages.
+
+**Administrators-only**
+```js
+const adminAuthorisationRequired = (req, res, next) => {
+    genkan.isAdmin(req.signedCookies.sid, (result) => {
+        if (result !== true) {
+            const metadata = {
+                meta: {
+                    title: '403',
+                    path: false,
+                },
+                nav: {},
+            }
+            res.status = 403
+            return res.render('403', metadata)
+        }
+
+        return next()
+    })
+}
+
+router.use(adminAuthorisationRequired)
+```
+
+**Login required**
+```js
+const adminAuthorisationRequired = (req, res, next) => {
+    genkan.isLoggedin(req.signedCookies.sid, (result) => {
+        if (result !== true) {
+            res.status = 401 
+            return res.redirect(302, '/id/login?required=1')
+        }
+
+        return next()
+    })
+}
+
+router.use(adminAuthorisationRequired)
+```
