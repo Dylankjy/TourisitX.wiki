@@ -63,7 +63,7 @@ router.use(adminAuthorisationRequired)
 
 **Login required**
 ```js
-const adminAuthorisationRequired = (req, res, next) => {
+const loginRequired = (req, res, next) => {
     genkan.isLoggedin(req.signedCookies.sid, (result) => {
         if (result !== true) {
             res.status = 401 
@@ -74,5 +74,9 @@ const adminAuthorisationRequired = (req, res, next) => {
     })
 }
 
-router.use(adminAuthorisationRequired)
+// Using for all endpoints in the router
+router.use(loginRequired)
+
+// For only specific endpoints
+router.get('/...', loginRequired, (req, res) => { ... }
 ```
