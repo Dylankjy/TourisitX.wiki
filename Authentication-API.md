@@ -36,7 +36,7 @@ router.get('/test', async (req, res) => {
 ```
 
 # Middleware
-You can use the follow middleware to aid in authentication and protecting certain pages.
+You can use the following middleware to aid in authentication and protecting certain pages.
 
 **Administrators-only**
 ```js
